@@ -329,10 +329,13 @@ def get_features(args):
         features.append('flutter')
     if args.unix_file_copy_paste:
         features.append('unix-file-copy-paste')
+<<<<<<< HEAD
     if args.ui_invisible:
         if not windows:
             raise Exception('--ui-invisible is Windows only')
         features.append('ui-invisible')
+=======
+>>>>>>> 1.5.5
     # The backend is off at runtime until the user turns on allow-drm-capture, so every Linux
     # Flutter package carries it.
     if (args.flutter and not (windows or osx) and not args.no_drm
