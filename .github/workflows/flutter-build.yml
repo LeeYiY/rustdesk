@@ -55,6 +55,7 @@ env:
   RS_PUB_KEY: "${{ secrets.RS_PUB_KEY }}"
   RENDEZVOUS_SERVER: "${{ secrets.RENDEZVOUS_SERVER }}"
   API_SERVER: "${{ secrets.API_SERVER }}"
+  RELAY_SERVER: "${{ secrets.RELAY_SERVER }}"
   # Release 描述信息
   RELEASE_BODY: |
     基于上游 [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) `${{ inputs.upload-tag || '1.4.7' }}` 编译，内置自定义 ID 服务器配置。
@@ -830,6 +831,8 @@ jobs:
             -e RS_PUB_KEY
             -e RENDEZVOUS_SERVER
             -e API_SERVER
+            -e RELAY_SERVER
+
           shell: /bin/bash
           install: |
             apt-get update -y
