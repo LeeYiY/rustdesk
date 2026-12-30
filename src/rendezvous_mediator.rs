@@ -1375,6 +1375,14 @@ impl RendezvousMediator {
     fn get_relay_server(&self, provided_by_rendezvous_server: String) -> String {
         let mut relay_server = Config::get_option("relay-server");
         if relay_server.is_empty() {
+            // 编译时内置中继服务器（仅当用户未手动填写 relay-server 时生效）
+            if let Some(builtin_relay) = option_env!("RELAY_SERVER") {
+                if !builtin_relay.is_empty() {
+                    relay_server = builtin_relay.to_owned();
+                }
+            }
+        }
+        if relay_server.is_empty() {
             relay_server = provided_by_rendezvous_server;
         }
         if relay_server.is_empty() {
@@ -1382,6 +1390,7 @@ impl RendezvousMediator {
         }
         relay_server
     }
+
 
     fn check_relay_request(&self, rr: &RequestRelay, now: Instant) -> ResultType<()> {
         crate::common::check_relay_uuid(&rr.uuid)?;
